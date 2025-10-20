@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ixi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', monospace;
+            background-color: #0a0a0a;
+            color: #ff6b6b;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(139, 0, 0, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 60%, rgba(139, 0, 0, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 50% 80%, rgba(139, 0, 0, 0.1) 0%, transparent 20%);
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+            animation: pulse 3s infinite;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: #ffa500;
+            margin-bottom: 2rem;
+        }
+        
+        .message-container {
+            background-color: rgba(20, 0, 0, 0.7);
+            border: 2px solid #8b0000;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .message-container::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, #ff0000, #8b0000, #ff0000);
+            z-index: -1;
+            filter: blur(20px);
+            opacity: 0.3;
+        }
+        
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .name {
+            font-size: 2.5rem;
+            color: #ffa500;
+            text-align: center;
+            text-shadow: 0 0 10px #ff4500;
+            margin: 1rem 0;
+            animation: glow 2s infinite alternate;
+        }
+        
+        .signature {
+            text-align: right;
+            font-style: italic;
+            margin-top: 2rem;
+            color: #ffa500;
+        }
+        
+        .pumpkin {
+            width: 150px;
+            height: 150px;
+            background: #ff8c00;
+            border-radius: 70% 70% 60% 60%;
+            position: relative;
+            margin: 2rem auto;
+            box-shadow: 0 0 20px #ff4500;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .pumpkin::before {
+            content: "";
+            position: absolute;
+            width: 30px;
+            height: 40px;
+            background: #8b4513;
+            top: -20px;
+            left: 60px;
+            border-radius: 50% 50% 0 0;
+        }
+        
+        .pumpkin .eye {
+            position: absolute;
+            width: 30px;
+            height: 50px;
+            background: #0a0a0a;
+            top: 40px;
+            border-radius: 50%;
+        }
+        
+        .pumpkin .left-eye {
+            left: 30px;
+        }
+        
+        .pumpkin .right-eye {
+            right: 30px;
+        }
+        
+        .pumpkin .mouth {
+            position: absolute;
+            width: 80px;
+            height: 30px;
+            background: #0a0a0a;
+            bottom: 30px;
+            left: 35px;
+            border-radius: 0 0 50% 50%;
+        }
+        
+        .pumpkin .tooth {
+            position: absolute;
+            width: 20px;
+            height: 15px;
+            background: #0a0a0a;
+            top: -15px;
+            left: 30px;
+            border-radius: 50% 50% 0 0;
+        }
+        
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff0000;
+            transform: rotate(45deg);
+            opacity: 0.7;
+            animation: fall linear forwards;
+        }
+        
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff0000;
+            border-radius: 50%;
+        }
+        
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+        
+        .heart::after {
+            top: 0;
+            left: -10px;
+        }
+        
+        .bat {
+            position: absolute;
+            font-size: 2rem;
+            animation: fly 15s linear infinite;
+            opacity: 0.7;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: #8b0000;
+            font-size: 0.9rem;
+        }
+        
+        /* Animaciones */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #ff4500; }
+            to { text-shadow: 0 0 20px #ff4500, 0 0 30px #ff4500; }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+        
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+        
+        @keyframes fly {
+            0% { transform: translateX(-100px) translateY(0); }
+            50% { transform: translateX(calc(100vw + 100px)) translateY(200px); }
+            100% { transform: translateX(-100px) translateY(0); }
+        }
+        
+        /* Efectos de sonido toggle */
+        .sound-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #8b0000;
+            color: #ffa500;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 100;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .name {
+                font-size: 2rem;
+            }
+            
+            .message {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Para ti, my lief ❤️👻</h1>
+            
+        </header>
+        
+        <div class="message-container">
+            <p class="message">En esta noche de misterio, cuando las sombras bailan y las calabazas sonríen,</p>
+            <p class="message">mi corazón late más fuerte que cualquier trueno de octubre.</p>
+            <p class="message">Eres el hechizo más dulce que podría desear,</p>
+            <p class="message">la luz en mi noche más oscura.</p>
+            
+            <div class="name">IXI</div>
+            
+            <p class="message">Que nuestro amor sea eterno como los fantasmas,</p>
+            <p class="message">fuerte como los monstruos bajo la cama,</p>
+            <p class="message">y dulce como el caramelo más delicioso.</p>
+            
+            <p class="signature">Con todo mi cariño, te amo ❤️</p>
+        </div>
+        
+        <div class="pumpkin">
+            <div class="eye left-eye"></div>
+            <div class="eye right-eye"></div>
+            <div class="mouth">
+                <div class="tooth"></div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Feliz Halloween, my lief. ❤️👻❤️</p>
+        </footer>
+    </div>
+    
+    <button class="sound-toggle" id="soundToggle">🔊</button>
+    
+    <audio id="backgroundSound" loop>
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-creepy-horror-ambition-481.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        // Crear corazones que caen
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const numHearts = 30;
+            
+            for (let i = 0; i < numHearts; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                // Posición aleatoria
+                const left = Math.random() * 100;
+                heart.style.left = `${left}vw`;
+                
+                // Tamaño aleatorio
+                const size = Math.random() * 20 + 10;
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+                
+                // Duración de animación aleatoria
+                const duration = Math.random() * 5 + 5;
+                heart.style.animationDuration = `${duration}s`;
+                
+                // Retraso aleatorio
+                const delay = Math.random() * 5;
+                heart.style.animationDelay = `${delay}s`;
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Crear murciélagos voladores
+        function createBats() {
+            const container = document.querySelector('.container');
+            const numBats = 5;
+            
+            for (let i = 0; i < numBats; i++) {
+                const bat = document.createElement('div');
+                bat.classList.add('bat');
+                bat.innerHTML = '🦇';
+                
+                // Posición inicial aleatoria
+                const top = Math.random() * 50;
+                bat.style.top = `${top}vh`;
+                
+                // Duración de vuelo aleatoria
+                const duration = Math.random() * 10 + 10;
+                bat.style.animationDuration = `${duration}s`;
+                
+                // Retraso aleatorio
+                const delay = Math.random() * 5;
+                bat.style.animationDelay = `${delay}s`;
+                
+                document.body.appendChild(bat);
+            }
+        }
+        
+        // Control de sonido
+        const soundToggle = document.getElementById('soundToggle');
+        const backgroundSound = document.getElementById('backgroundSound');
+        
+        soundToggle.addEventListener('click', function() {
+            if (backgroundSound.paused) {
+                backgroundSound.play();
+                soundToggle.textContent = '🔊';
+            } else {
+                backgroundSound.pause();
+                soundToggle.textContent = '🔇';
+            }
+        });
+        
+        // Inicializar efectos
+        window.addEventListener('load', function() {
+            createHearts();
+            createBats();
+            
+            // Reproducir sonido automáticamente (con interacción del usuario)
+            document.body.addEventListener('click', function() {
+                if (backgroundSound.paused) {
+                    backgroundSound.play().catch(e => console.log("La reproducción automática fue bloqueada"));
+                }
+            }, { once: true });
+        });
+    </script>
+</body>
+</html>
